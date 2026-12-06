@@ -35,6 +35,7 @@ do not use it for secrets or expose it to the internet.
 | Cluster | hb_life_cluster.py and native Life workers |
 | Continuum | hb_continuum.py, desktop Hub snapshot export |
 | SDKs | sdk/ (Gizmo), sdks/pico/, sdks/mellivora/ |
+| Native builds | tools/hb_build.py — [build adapter](docs/BUILD.md) |
 
 ## Native systems
 
@@ -64,7 +65,7 @@ Continuum integration was tested with four synthetic records in a
 temporary archive, including duplicate detection. No personal archive
 was accessed.
 
-See [protocol](docs/PROTOCOL.md), [Continuum integration](docs/CONTINUUM.md)
+See the [ecosystem integration plan](docs/ECOSYSTEM.md), [native build guide](docs/BUILD.md), [protocol](docs/PROTOCOL.md), [Continuum integration](docs/CONTINUUM.md)
 and [roadmap](docs/ROADMAP.md).
 
 GPLv3; existing source licenses and notices are preserved. See LICENSE
