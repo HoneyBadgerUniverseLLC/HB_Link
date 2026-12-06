@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+build/
+shots/
+.venv/
+.DS_Store
+*.uf2
+*.pem
+*.key
+*.db
+*.sqlite*
+*.jsonl
+.env
