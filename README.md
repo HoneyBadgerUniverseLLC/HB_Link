@@ -69,3 +69,5 @@ and [roadmap](docs/ROADMAP.md).
 
 GPLv3; existing source licenses and notices are preserved. See LICENSE
 and the SDK-specific license files.
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
