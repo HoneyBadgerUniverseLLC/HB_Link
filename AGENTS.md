@@ -6,3 +6,5 @@ Run make test before changes are published. Record model, build and
 physical evidence separately. No device reset, firmware writes, archive
 imports or persistent configuration changes without explicit approval.
 Preserve source licenses and keep documentation plain and factual.
+
+Follow the [HB style standard](https://github.com/HoneyBadgerUniverseLLC/.github/blob/main/STYLE-STANDARD.md): straightforward code, concise READMEs, and complete documentation where needed.
