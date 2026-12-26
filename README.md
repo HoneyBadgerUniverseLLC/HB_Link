@@ -1,5 +1,9 @@
 # HB Link
 
+<!-- hbu-portfolio-badges -->
+[![Checks](https://github.com/HoneyBadgerUniverseLLC/HB_Link/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/HoneyBadgerUniverseLLC/HB_Link/actions/workflows/checks.yml) [![Release](https://img.shields.io/github/v/release/HoneyBadgerUniverseLLC/HB_Link?include_prereleases)](https://github.com/HoneyBadgerUniverseLLC/HB_Link/releases) [![License](https://img.shields.io/github/license/HoneyBadgerUniverseLLC/HB_Link)](https://github.com/HoneyBadgerUniverseLLC/HB_Link/blob/main/LICENSE)
+<!-- /hbu-portfolio-badges -->
+
 [Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HB_Link/wiki)
 
 A local communications and development hub for Honey Badger Universe systems. Connect independent computers, exchange messages and work with hardware over local connections.
