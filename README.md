@@ -1,5 +1,7 @@
 # HB Link
 
+[Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HB_Link/wiki)
+
 A local communications and development hub for Honey Badger Universe systems. Connect independent computers, exchange messages and work with hardware over local connections.
 
 ```sh
