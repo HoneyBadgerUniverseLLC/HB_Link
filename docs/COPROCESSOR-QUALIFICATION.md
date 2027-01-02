@@ -144,11 +144,56 @@ Original backups and E05–E08 candidate hashes matched. No Vega,
 PicoCalc or golden release was modified. No released feature or
 production security certification is implied.
 
+## E09 practical secure-element and recovery model
+
+E09 is a software-first, isolated continuation. The host journal model
+uses an authenticated provider interface identified by a key handle
+rather than passing a wrapping key into the journal layer. E09 uses
+distinct journal identifiers and associated data; no previous firmware
+or storage layout was changed. The host-only test provider implements
+AES-GCM using disposable software keys. The actual secure-element
+connection remains unavailable and no production software fallback is
+provided.
+
+On January 1, 2027, the host model passed 500/500 simulated interruption
+cases (100 repetitions at each of five stages): 400 pre-commit cases
+recovered the preceding generation, and 100 post-commit cases recovered
+the new generation despite loss of acknowledgement. Wrong key and
+device binding, corrupted or unreadable committed records, skipped
+generation rejection before writing, and absent, unauthenticated or
+disconnected provider rejection/reconnect recovery also passed.
+Provider-contract tests verified rejection and clearing of output on
+denied operations. Normal compilation and an undefined-behavior
+sanitizer run passed. AddressSanitizer stalled before main during macOS
+allocator initialization; no AddressSanitizer pass is claimed.
+
+These are host-model results, not physical power-loss or hardware
+cryptography tests. No E09 device firmware was built or flashed, and
+no E08 physical observations are counted as E09 passes. The three
+original firmware backup checksums, E05–E08 candidate checksums and
+original E09 scaffold checksums matched after testing. No Vega,
+PicoCalc, original firmware or golden release was modified.
+
+The practical next step is a dedicated Pico 2 W breakout-board
+experiment with an optional SE051C2 secure element over I2C. Driver,
+middleware licensing, authenticated session, nonexportable key policy
+and nonce handling must be verified before hardware custody can be
+claimed. Peer root and session secrets may still enter MCU RAM.
+No irreversible OTP/eFuse changes are planned.
+
+Physical recovery testing, when hardware is available, will use
+ordinary USB power removal/reconnection, disposable records, operation
+markers and post-boot authentication and encrypted service checks.
+Missed operation windows are inconclusive. Instrumented electrical
+brownout qualification is deferred; power removal is not equivalent
+to a measured brownout. No production security or release claim is made.
+
 ## Remaining work
 
-- Hardware-backed key custody, production provisioning, measured brownout
-  recovery within flash operations, anti-rollback and independent review;
-  do not reuse an AES-GCM key/nonce across resets or sessions.
+- Hardware-backed key custody, production provisioning, practical physical
+  power-loss recovery, anti-rollback and independent review; do not reuse
+  an AES-GCM key/nonce across resets or sessions. Instrumented electrical
+  brownout recovery within flash operations is deferred.
 - Broader Wi-Fi coexistence, reassociation, endurance and resource
   qualification; the current Satchel experiment operates offline.
 - Dedicated public transport API, license and dependency review before
