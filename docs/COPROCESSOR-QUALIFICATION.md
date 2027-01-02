@@ -14,6 +14,7 @@ not yet part of the published firmware or production paired management.
 | E05: authenticated encryption and services | Same three boards | 144/144 encrypted deliveries; six directed links; 18/18 native service replies; 18/18 independently verified request decryptions with Apple CryptoKit; 24/24 invalid frames rejected; 6/6 lost-ACK recoveries and duplicate suppressions |
 | E06: experimental key lifecycle and Wi-Fi coexistence | Two Pico 2 W and one classic ESP32 | 12/12 encrypted service requests and replies offline; 3/3 reboot persistence; 6/6 peer reconnections; rotation and revocation on one Pico/ESP32 pair; 60/60 service requests and replies during Wi-Fi traffic; 400/400 UDP round trips |
 | E07: experimental encrypted store and recovery | Two Pico 2 W and one classic ESP32 | 10/10 transaction-boundary reset cases; 3/3 physical cold-power recoveries; 6/6 post-recovery directed service exchanges; 3/3 independent post-recovery store checks |
+| E08: hardware security diagnostics and simulated incomplete writes | Two Pico 2 W and one classic ESP32 | 16/16 physical-board reset/incomplete-record recoveries; 19/19 independent envelope checks; 6/6 post-recovery directed exchanges |
 | E05: isolated Satchel/OS 7 integration | Physical PicoCalc (Pico 2 W) and all three lab peers | 81/81 encrypted deliveries; six directed links; 21/21 native service replies; 12/12 invalid frames rejected; 3/3 lost-ACK recoveries and duplicate suppressions |
 
 All transport processing and service handling occurred on the physical
@@ -111,6 +112,37 @@ boundaries, not hardware-backed key custody or electrical brownout
 during an erase/program pulse. It does not prevent physical rollback,
 debug access, or arbitrary firmware replacement. No OTP/eFuses were
 written, and no production security claim or firmware release is made.
+
+## E08 hardware diagnostics and simulated incomplete writes
+
+The isolated E08 candidate added read-only hardware security diagnostics
+and explicitly rejects requests for an unavailable hardware vault.
+Both RP2350 boards reported brownout detection enabled; the classic
+ESP32 reported flash encryption and secure boot disabled. No OTP or
+eFuses were programmed and hardware key custody is not qualified.
+
+On the physical boards, all sixteen controlled reset/incomplete-record
+cases passed (six per Pico and four on the ESP32). Thirteen pre-commit
+cases recovered the preceding authoritative record; three post-commit
+cases recovered the new record. The added Pico cases intentionally
+programmed a partial envelope or commit marker before resetting. The
+ESP32 cases staged truncated or complete pending NVS records without
+publishing the authoritative slot. These are deliberate incomplete
+logical writes, not measured electrical brownouts or interruptions
+during a flash erase/program pulse.
+
+Nineteen independent CryptoKit authenticated-envelope checks passed
+(three initial and sixteen recovered). All six directed service paths
+passed after recovery; all lab enrollments were revoked and stores
+locked. The host storage model also passed its interruption and
+corruption cases under address and undefined-behavior sanitizers.
+
+The Pico E06/E07 reserved sectors were compared before/after flashing
+and remained byte-for-byte unchanged. Only the ESP32 application
+partition was flashed after identity and partition-table verification.
+Original backups and E05–E08 candidate hashes matched. No Vega,
+PicoCalc or golden release was modified. No released feature or
+production security certification is implied.
 
 ## Remaining work
 
