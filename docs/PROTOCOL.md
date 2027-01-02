@@ -3,6 +3,8 @@ HTTP/1.0, explicit private LAN IPv4 and port, ephemeral 16 lowercase hex
 room identifier. Prefix every route with /h/ROOM. Responses are ASCII text
 with a trailing newline, except sealed raw file downloads. No TLS or
 verified per-node identity. This is not the paired management protocol.
+The separately tested [experimental ESP-NOW coprocessor transport](COPROCESSOR-QUALIFICATION.md)
+is not this HTTP room protocol and does not change its security properties.
 
 Node labels: mac, pico, gizmo, mellivora.
 - GET /NODE: latest message, non-destructive.
