@@ -13,6 +13,7 @@ not yet part of the published firmware or production paired management.
 | E04: authenticated transport | Two Pico 2 W (RP2350/CYW43) and one classic ESP32 | 126/126 authenticated deliveries; six directed links; 18/18 invalid frames rejected; 6/6 lost-ACK recoveries and duplicate suppressions |
 | E05: authenticated encryption and services | Same three boards | 144/144 encrypted deliveries; six directed links; 18/18 native service replies; 18/18 independently verified request decryptions with Apple CryptoKit; 24/24 invalid frames rejected; 6/6 lost-ACK recoveries and duplicate suppressions |
 | E06: experimental key lifecycle and Wi-Fi coexistence | Two Pico 2 W and one classic ESP32 | 12/12 encrypted service requests and replies offline; 3/3 reboot persistence; 6/6 peer reconnections; rotation and revocation on one Pico/ESP32 pair; 60/60 service requests and replies during Wi-Fi traffic; 400/400 UDP round trips |
+| E07: experimental encrypted store and recovery | Two Pico 2 W and one classic ESP32 | 10/10 transaction-boundary reset cases; 3/3 physical cold-power recoveries; 6/6 post-recovery directed service exchanges; 3/3 independent post-recovery store checks |
 | E05: isolated Satchel/OS 7 integration | Physical PicoCalc (Pico 2 W) and all three lab peers | 81/81 encrypted deliveries; six directed links; 21/21 native service replies; 12/12 invalid frames rejected; 3/3 lost-ACK recoveries and duplicate suppressions |
 
 All transport processing and service handling occurred on the physical
@@ -77,10 +78,45 @@ previous records can remain in flash. The experimental PSK exchange has
 no forward secrecy and has not undergone independent cryptographic review.
 No arbitrary Wi-Fi network, roaming or power-loss recovery claim is made.
 
+## E07 encrypted storage and recovery
+
+E07 uses AES-256-GCM authenticated envelopes for pairwise root keys
+with a fresh random nonce, board identity and generation bound as
+associated data, and an operator-supplied high-entropy wrapping key
+held in volatile memory. The Pico candidate uses two alternated
+reserved flash sectors with separate commit markers; the ESP32 uses
+two NVS blobs. On cold boot the stores start locked. An incorrect
+unlock key is rejected.
+
+On the physical lab hardware, all ten deliberate transaction-boundary
+resets passed: four on each Pico (before erase, after erase, after
+envelope, after marker), and two on the ESP32 (before and after NVS
+commit). All seven pre-commit cases recovered the preceding record;
+all three post-commit cases recovered the new record. Independent
+Apple CryptoKit verification authenticated the recovered envelopes
+and rejected wrong keys and modified tags.
+
+All three boards were then observed to disconnect and return on USB.
+Each started locked, rejected an incorrect wrapping key and recovered
+the existing records using the correct key. Six directed encrypted
+service exchanges and three independent post-cycle CryptoKit checks
+passed. An initial incomplete manual attempt and the USB-location
+guard adjustment are retained in private evidence. The lab enrollments
+were revoked and the stores locked. Original backups and E05, E06 and
+E07 candidate checksums matched; no Vega or PicoCalc firmware was
+accessed and no original or golden release changed.
+
+E07 qualifies encrypted-at-rest software storage and controlled reset
+boundaries, not hardware-backed key custody or electrical brownout
+during an erase/program pulse. It does not prevent physical rollback,
+debug access, or arbitrary firmware replacement. No OTP/eFuses were
+written, and no production security claim or firmware release is made.
+
 ## Remaining work
 
-- Protected key storage, production provisioning, power-loss recovery and
-  independent review; do not reuse an AES-GCM key/nonce across resets or sessions.
+- Hardware-backed key custody, production provisioning, measured brownout
+  recovery within flash operations, anti-rollback and independent review;
+  do not reuse an AES-GCM key/nonce across resets or sessions.
 - Broader Wi-Fi coexistence, reassociation, endurance and resource
   qualification; the current Satchel experiment operates offline.
 - Dedicated public transport API, license and dependency review before
